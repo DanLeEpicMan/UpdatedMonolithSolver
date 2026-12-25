@@ -1,44 +1,68 @@
+- [Foreword](#foreword)
+  - [Contact Info](#contact-info)
+- [Instructions](#instructions)
+  - [Prerequisites and Installation](#prerequisites-and-installation)
+    - [Note: Non-Windows Users](#note-non-windows-users)
+  - [Step 1](#step-1)
+  - [Step 2](#step-2)
+    - [2.1](#21)
+    - [2.2](#22)
+  - [Step 3](#step-3)
+    - [3.1](#31)
+    - [3.2](#32)
+    - [3.3](#33)
+  - [Step 4](#step-4)
+  - [Step 5](#step-5)
+- [Common Errors](#common-errors)
+  - [Can't open file '...start.py': No such file or directory](#cant-open-file-startpy-no-such-file-or-directory)
+  - [Step 0 starts partially complete](#step-0-starts-partially-complete)
+  - [The last step is incomplete](#the-last-step-is-incomplete)
+  - [The solver takes too long](#the-solver-takes-too-long)
+- [Afterword](#afterword)
+
 # Foreword
 
 Hello! I'd like to state that not everything in this tool is mine. [Here](https://github.com/Azshene/THM_Solver) is the repo for the solver itself (Azshene/THM_Solver), and [here](https://github.com/artur-ag/TreasureHuntParser) is the repo for the image parser (artur-ag/TreasureHuntParser). My code is `start.py`, along with tweaks to both those scripts.
 
-As the name suggests, `UpdatedMonolithSolver` is a bug-fixed version of Azshene's script. Two years later, I found artur-ag's script and adjusted the code to accommodate it. 
+As the name suggests, `UpdatedMonolithSolver` is an updated version of Azshene's script. Originally, this was a bug-fixed Azshene's script. A few years later, I incorporated artur-ag's parser. Finally, with the help of an LLM, I optimized Azshene's script in its entirety, so it runs faster and finds better solutions.
 
 ## Contact Info
 
-Should you run into any problems, you are free to contact me. I'm generally very responsive, even almost a decade later. Please refer to the [Afterword](https://github.com/DanLeEpicMan/UpdatedMonolithSolver#afterword).
+Should you run into any problems, you are free to contact me. I'm generally very responsive, even almost a decade later.
 
-I've largely forgotten about this project, but occasionally return to it. There is certainly room for improvement if any programmers are willing to carry the torch. Feel free to contact me about technical details.
+- **Discord**: danleman1337
+- [Steam](https://steamcommunity.com/id/danleepicman/): 442227082
+
+I am indifferent to how you reach out to me. And I enjoy the messages so don't be shy 😊
 
 # Instructions
 
-[Here is a video of me going over the instructions](https://youtu.be/63QQr9axij0). These written instructions are newer, but are largely the same.
-
-## Operating System Compatibility
-
-These instructions assume that you are using a computer with Windows. The scripts should work fine on any operating system, though I haven't tested them.
-
-If you aren't using Windows...
-
-- **Mac**: You should know how to use terminal and change the working directory in order to pass Step 2. You should also know how to take screenshots and save them as a file in order to pass Step 3.1.
-- **Linux**: If you're using Linux, then you know what you're doing. The differences in instructions are the same as Mac.
-
-In any event that you run into issues with the script on a different operating system, refer to the instructions of the individual repositories.
+[Here is a video of me going over the instructions](https://youtu.be/63QQr9axij0). The scripts here are technically different, but the overall process is the exact same.
 
 ## Prerequisites and Installation
 
+I wrote these instructions for Windows users and make no assumptions about your technical knowledge.
+
 In order to run this script, you must have
 
-- Python 3.6 (or newer)
+- [Python 3.6 (or newer)](https://www.python.org/downloads/)
 - NumPy
-- OpenCV
+- OpenCV 
 - Pillow
 
-If you have no clue what any of those mean, [you should start by downloading the latest version of Python](https://www.python.org/downloads/).
+I will explain how to install the last three shortly.
 
-Also, don't forget to download the solver itself. Make sure you unzip it somewhere you can easily access (e.g. Downloads).
+**Also, don't forget to download the solver itself.** Make sure you unzip it somewhere you can easily access (e.g. Downloads).
 
 <small>My original instructions mention installing Anaconda. This is unnecessary, [but you're welcome to if it makes you feel more comfortable](https://www.anaconda.com/download/success?reg=skipped).</small>
+
+### Note: Non-Windows Users
+
+
+If you aren't using Windows, then you must be able to...
+
+1. Use terminal and change the working directory ([Step 2](#step-2)).
+2. Take screenshots and save them as a file ([Step 3.1](#31)).
 
 ## Step 1
 
@@ -64,19 +88,19 @@ Change your working directory to the unzipped solver. If this is gibberish to yo
 
 ### 2.1
 
-In File Explorer, go into the Monolith folder (the default title is "UpdatedMonolithSolver-main") and copy the directory link. For example, my directory looked like this 
+In File Explorer, copy the directory link of the solver. Mine looked like this 
 ```
 C:\Users\Daniel\Downloads\UpdatedMonolithSolver-main
 ```
 ### 2.2
 
-In command prompt, type `cd (whatever you just copied)`. For example, I would input this into my command prompt (right click to paste)
+In command prompt, type `cd [whatever you just copied]`. For example, I would input this
 
 ```
 cd C:\Users\Daniel\Downloads\UpdatedMonolithSolver-main
 ```
 
-If you left the zip destination unchanged, type `cd UpdatedMonolithSolver-main` again.
+**Right click to paste**.
 	
 ## Step 3
 
@@ -90,7 +114,7 @@ This step is where you actually start to use the solver. I highly recommend:
 
 ### 3.1
 
-Start a game and take a picture of the board. Use `Prt Scr` if in Borderless Windowed mode and `Windows Key + Shift + S` otherwise. Then pause the minigame by opening the controls **(F3 on QWERTY layout)**. 
+Start a game and take a picture of the board. Use `Prt Scr` to screenshot your screen, or `Alt + Prt Scr` if you have 2+ monitors. Then pause the minigame by opening the controls **(F3 on QWERTY layout)**. 
 
 **It is extremely important that**
 
@@ -120,8 +144,6 @@ If you don't know how, here's a quick-and-dirty way
 
 ### 3.3
 
-<small>**If the image parser fails during this step, then refer to [manually making the board](https://github.com/DanLeEpicMan/UpdatedMonolithSolver#manually-making-the-board). It includes alternate instructions.**</small>
-
 Once that is all saved, go back to command prompt and type the following command
 
 ```
@@ -138,78 +160,46 @@ python start.py testBoard
 
 ## Step 4
 
-Once the program is done, it should open a file explorer window with images titled "step". Follow those steps in order, starting from 0. 
+Once the solver is finished, check `solutions` for a bunch of files entitled "step". Follow those steps in order, starting from 0. 
 
 There is a small yellow box around the block you should click.
 
 ## Step 5
 
-If you have to restart after clearing the entire board, then go to [Step 3](https://github.com/DanLeEpicMan/UpdatedMonolithSolver#step-3). 
+If you have to restart after clearing the entire board, then go to [Step 3](#step-3). 
 
-If you have to reopen command prompt again, then go to [Step 2](https://github.com/DanLeEpicMan/UpdatedMonolithSolver#step-2) instead.
+If you have to reopen command prompt again, then go to [Step 2](#step-2).
 
-# Useful Tips
+# Common Errors
 
-None of the following tips are necessary to use the solver. However, they'll boost its effectiveness.
+Some common errors I've received throughout the years.
 
-## Accounting for Treasure
+## Can't open file '...start.py': No such file or directory
 
-**This program does NOT account for your treasure!** As soon as you see treasure, stop following the solver and do everything you can to uncover it, since this solver may not obtain it in the end. (Especially if it's a Monokub.)
+Double-check where you installed the solver. It might have been placed into a folder *inside* the downloaded folder. A common fix is to type `cd UpdatedMonolithSolver-main` again.
 
-After you get your treasure, you can take another screenshot of the board and return to [Step 3](https://github.com/DanLeEpicMan/UpdatedMonolithSolver#step-3). 
+## Step 0 starts partially complete
 
-Double-check the solution it gives you, especially in areas with uncovered treasure. Refer to [manually making the board](https://github.com/DanLeEpicMan/UpdatedMonolithSolver#manually-making-the-board).
+You probably took the screenshot wrong. **Do NOT attempt to crop anything.** The parser requires the margins in order to properly resize everything. Refer to my sample screenshot.
 
-## Manually Making the Board
+## The last step is incomplete
 
-Sometimes the parser may fail and generate an incorrect board. This shouldn't happen very often, but is nonetheless possible. If this is your case, go to the 'boards' folder and edit the file called `out`. Refer to the following images for correctly making a board:
+It's unlikely that the solver will clear every tile, just by nature of the game.
 
-This is the board I have
-
-![The board I'd like to recreate](screenshots/testBoard.png)
-  
-And this is how I would recreate it
+Nevertheless, the solver searches 50,000 board states by default. To try a larger search, run
 
 ```
-4,4,3,3,4,3,3,4,3,3,4,4,3,3,4,4,4,4,3,3,4,2
-4,3,2,1,2,4,3,3,4,4,2,2,2,4,3,3,4,3,2,2,3,3
-1,2,4,1,1,1,4,2,2,1,2,3,2,2,4,1,3,2,2,1,2,4
-1,2,3,2,2,2,1,1,1,1,3,1,1,1,2,1,1,1,4,1,1,1
-1,4,4,3,3,3,1,4,3,4,4,3,2,4,3,4,3,4,1,4,4,1
-4,1,4,3,4,4,2,4,4,4,3,2,4,3,4,3,1,3,1,4,3,4
-2,3,2,2,3,2,2,1,2,1,1,3,3,2,2,1,2,2,3,3,2,2
-2,3,1,1,1,2,1,3,2,1,1,2,1,2,1,1,1,4,2,2,1,3
-3,4,1,4,3,3,2,2,4,1,4,3,4,4,1,3,4,4,3,3,3,4
-4,3,3,2,4,4,2,4,1,4,2,3,4,2,1,3,2,2,4,2,1,4
-2,2,1,1,1,3,1,1,3,1,2,2,3,2,2,1,1,1,3,1,2,2
+python THM.py out 100 200000
 ```
 
-**Note that 1=Gray, 2=Pink, 3=Orange, 4=Blue. Use 0 for open blocks.**
+This targets 100% clearance with a budget of 200,000 states. More searching can improve clearance, but a full clear is not guaranteed.
 
-Since the start.py script only takes images as input, you won't be able to use it. To get around this, use the following command
+## The solver takes too long
 
-```
-python THM.py out
-```
-
-Feel free to shoot me a message if you're having trouble (see [Afterword](https://github.com/DanLeEpicMan/UpdatedMonolithSolver#afterword)).
-
-Manually making the board is an incredibly tedious process. If you have to do it from scratch consistently, then I recommend trying out [this](https://github.com/westpipe/treasurefinder) alternate solver (westpipe/treasurefinder).
-
-## Incomplete Solution
-
-Very rarely, the program may generate an incomplete solution. By default, the program terminates once it has checked 5000 board states. If you ever run into this problem, use the following command
-
-```
-python THM.py out 100 7500
-```
-
-That command will let the program check 7500 boards instead of 5000, increasing the likelihood of finding a more complete solution. It might take a few seconds longer though.
+I optimized performance as much as I could. Nevertheless, older hardware may bottleneck. Press Ctrl + C to terminate early. See the above issue to run the solver while checking less board states.
 
 # Afterword
 
-I hope my explanation was as informative as it could be! The two repositories I borrowed from had their own instructions, but I felt like I should write my own to help streamline everything. Remember that this tool won't guarantee success immediately, and you will most likely have to retry this a few times.
+If any part of my explanation is unclear, do not hesitate to contact me. Refer to the [contact info](#contact-info).
 
-If you run into any issues (or just wanna have a chat), then please feel free to shoot me a message. **My Discord is _danleman1337_. Alternatively, you can add my [Steam account](https://steamcommunity.com/id/danleepicman/) if you prefer to use that instead** (in case the link doesn't work, my friend code is 442227082).
-
-Full credit to both authors I borrowed code from! Feel free to also modify and redistribute this as you wish. Released under MIT License.
+Full credit to both authors I borrowed code from! Feel free to also modify and redistribute this as you wish.

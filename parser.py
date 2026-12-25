@@ -1,4 +1,7 @@
-import cv2
+try:
+    import cv2
+except ImportError:
+    cv2 = None
 import numpy as np
 import argparse
 
@@ -13,6 +16,10 @@ def main():
 
     args = parser.parse_args()
 
+    parse_image(args.image, args.out)
+
+
+def parse_image(filename, output):
     # Dominant colors, in BGR order
     colors = np.array([
         [0xc7, 0xc6, 0xc8],  # 1 - gray
@@ -21,17 +28,18 @@ def main():
         [0xc3, 0xb1, 0x5f],  # 4 - blue
     ])
 
-    image = cv2.imread(args.image)
-    if image is None:
-        raise Exception('Could not read image ' + args.image)
-
-    # THM mean grid is 22x11, and screenshot roughly 1 extra cell of padding on each side
-    # Resize so each cell is about 32 px
     cSize = 32
-    downsampled = image_resize(image, width=(22+2) * cSize)
-
-    # DEBUG
-    # gridVisualization = downsampled.copy()
+    width = 24 * cSize
+    if cv2 is not None:
+        image = cv2.imread(str(filename))
+        if image is None:
+            raise ValueError(f"Could not read image {filename}")
+        downsampled = image_resize(image, width=width)
+    else:
+        from PIL import Image
+        with Image.open(filename) as source:
+            size = (width, int(source.height * width / source.width))
+            downsampled = np.asarray(source.convert("RGB").resize(size, getattr(Image, "Resampling", Image).BOX))[:, :, ::-1]
 
     csvMap = np.zeros((11, 22))
 
@@ -42,17 +50,8 @@ def main():
             w = int(cSize * 4 / 6)
             cell = downsampled[py:py+w, px:px+w]
 
-            # DEBUG
-            # cv2.rectangle(gridVisualization, (px, py), (px+w, py+w), (255, 0, 0))
-
-            pixels = np.float32(cell.reshape(-1, 3))
-
-            # Get dominant color
-            criteria = (cv2.TERM_CRITERIA_EPS + cv2.TERM_CRITERIA_MAX_ITER, 200, .1)
-            flags = cv2.KMEANS_RANDOM_CENTERS
-            _, labels, palette = cv2.kmeans(pixels, 1, None, criteria, 10, flags)
-            _, counts = np.unique(labels, return_counts=True)
-            dominant = palette[np.argmax(counts)]
+            # A single k-means cluster has the pixel mean as its center.
+            dominant = cell.mean(axis=(0, 1))
 
             # Quantize into known colors
             diffs = np.linalg.norm(dominant - colors, axis=1)
@@ -60,17 +59,16 @@ def main():
             if diffs[nearest] < 50:
                 csvMap[y, x] = nearest + 1  # colors are 1,2,3,4
 
-    # DEBUG
-    # cv2.imwrite('gridVisualization.png', grid)
-
-    np.savetxt(args.out, csvMap, fmt='%d', delimiter=',')
+    np.savetxt(output, csvMap, fmt='%d', delimiter=',')
 
 
-def image_resize(image, width=None, height=None, inter=cv2.INTER_AREA):
+def image_resize(image, width=None, height=None, inter=None):
     '''
     Resize image and keep aspect ratio
     Ref: https://stackoverflow.com/a/44659589
     '''
+    if inter is None:
+        inter = cv2.INTER_AREA
     # initialize the dimensions of the image to be resized and
     # grab the image size
     dim = None
