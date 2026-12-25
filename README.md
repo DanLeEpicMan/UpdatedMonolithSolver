@@ -74,7 +74,7 @@ pip install opencv-python
 pip install pillow
 ```
 
-If you receive an error with pip, try this instead.
+**Right click to paste**. If you receive an error with pip, try this instead.
 
 ```
 python -m pip install numpy
@@ -128,7 +128,7 @@ Here's a sample screenshot
 
 ![Sample board](screenshots/testBoard.png)
 
-`Prt Scr` in Borderless Windowed mode is the easiest way to recreate this screenshot.
+`Prt Scr` in Borderless Windowed mode is the easiest way to recreate this screenshot. Alternatively, try `Windows Key + Shift + S`.
 
 ### 3.2
 
